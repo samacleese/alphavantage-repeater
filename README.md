@@ -45,3 +45,32 @@ cached response until it's more than a day old.
 If AlphaVantage returns a rate-limit error and a cached (even if stale)
 response exists for that query, the repeater returns the stale cached data
 instead of the error.
+
+## Running as a service (Pi deployment)
+
+Following the same layout as `json-store`:
+
+1. Deploy the repo to `/opt/alphavantage-repeater` and create a venv there:
+
+   ```
+   sudo mkdir -p /opt/alphavantage-repeater
+   sudo chown pi:pi /opt/alphavantage-repeater
+   git clone <this repo> /opt/alphavantage-repeater
+   cd /opt/alphavantage-repeater
+   python3 -m venv venv
+   venv/bin/pip install -r requirements.txt
+   cp config.example.json config.json  # then fill in the real API key
+   ```
+
+2. Install the systemd unit:
+
+   ```
+   sudo cp alphavantage-repeater.service /etc/systemd/system/
+   sudo systemctl daemon-reload
+   sudo systemctl enable --now alphavantage-repeater
+   ```
+
+The service runs via `gunicorn` against `wsgi:app` (a small entry point that
+loads `config.json` and builds the Flask app), bound to port 5001. `python
+app.py` remains available for local development and reads the port from
+`config.json` instead.

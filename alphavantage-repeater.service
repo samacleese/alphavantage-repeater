@@ -1,0 +1,12 @@
+[Unit]
+Description=alphavantage-repeater caching proxy
+After=network.target
+
+[Service]
+ExecStart=/opt/alphavantage-repeater/venv/bin/gunicorn --workers 2 --bind 0.0.0.0:5001 --timeout 60 wsgi:app
+WorkingDirectory=/opt/alphavantage-repeater
+Restart=on-failure
+User=pi
+
+[Install]
+WantedBy=multi-user.target
