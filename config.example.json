@@ -1,0 +1,6 @@
+{
+    "api_key": "YOUR_ALPHAVANTAGE_API_KEY",
+    "port": 5001,
+    "cache_dir": "cache",
+    "max_age_hours": 24
+}
